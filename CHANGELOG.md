@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 ### Updated
 
  - Node inside Docker
+ - Docker documentation
 
 ## [1.3.1] - 2026-11-18
 
