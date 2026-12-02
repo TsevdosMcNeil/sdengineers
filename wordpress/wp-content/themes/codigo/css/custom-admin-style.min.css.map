@@ -1,0 +1,1 @@
+{"version":3,"sources":["../src/sass/custom-admin-style.scss"],"names":[],"mappings":"AAGA,8BACI,iBAAA","sourcesContent":["//Add your own custom stylesheet for admin area\n\n//Item in  table highlighted\ntbody > tr.tag-template-example {\n    background-color: #b3d9e2 !important;\n}\n"]}

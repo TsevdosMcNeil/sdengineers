@@ -1,21 +1,7 @@
-# ignore everything in the root except the "wp-content" directory and the outher no-wordpress folders.
+# .gitignore template for WordPress + Sage projects (gitignore.wordpress.example): new-wp-sage.sh replaces codigo with the theme folder name.
+
+# ignore everything in the root except the  files and folders specified below
 /*
-!wp-content/
-
-
-# ignore everything in the "wp-content" directory, except:
-# mu-plugins, plugins, and themes directories
-wp-content/*
-!wp-content/mu-plugins/
-!wp-content/plugins/
-!wp-content/themes/
-
-# ignore all mu-plugins, plugins, and themes
-# unless explicitly whitelisted at the end of this file
-wp-content/mu-plugins/*
-wp-content/plugins/*
-wp-content/themes/*
-
 
 # ignore all files starting with . or ~
 .*
@@ -24,8 +10,6 @@ wp-content/themes/*
 # ignore node dependency directories
 node_modules/
 dist/
-dist-product/
-.vscode/
 
 # ignore OS generated files
 ehthumbs.db
@@ -80,6 +64,67 @@ Thumbs.db
 yarn.lock
 #package-lock.json
 
+
+# Ignore builder files and folders
+/node_modules
+/vendor
+/public/*
+/.env
+/.budfiles
+/npm-debug.log
+/yarn-error.log
+/yarn.lock
+#/package-lock.json
+/composer.lock
+#/theme.json
+
+
+# -------------------------
+# SSL
+# -------------------------
+
+# Ignore SSL certificates
+/certs
+/certs/*
+*.pem
+
+
+# -------------------------
+# Logs
+# -------------------------
+
+# Ignore logs
+/logs
+/logs/*
+*.log
+
+# -------------------------
+# Wordpress
+# -------------------------
+
+# Track the "wordpress" directory and the outher no-wordpress folders.
+!wordpress
+
+# ignore everything in the "wordpress" directory, except "wp-content"
+wordpress/*
+!wordpress/wp-content/
+
+
+# ignore everything in the "wp-content" directory, except:
+# mu-plugins, plugins, and themes directories
+wordpress/wp-content/*
+!wordpress/wp-content/mu-plugins/
+!wordpress/wp-content/plugins/
+!wordpress/wp-content/themes/
+
+# ignore all mu-plugins, plugins, and themes
+# unless explicitly whitelisted at the end of this file
+wordpress/wp-content/mu-plugins/*
+wordpress/wp-content/plugins/*
+wordpress/wp-content/themes/*
+
+
+
 # -------------------------
 # BEGIN Whitelisted Files
 # -------------------------
@@ -88,14 +133,23 @@ yarn.lock
 !.gitignore
 !.editorconfig
 !.phpcs.xml.dist
-!README.md
-!CHANGELOG.md
 !composer.json
+!theme.json
 # Migration file
 !*.sql.gz
 
-# track docs
+# Markdown files
+!README.md
+!CHANGELOG.md
+
+# Docs
 !docs/
+
+# track example files, if they exist
+!*.example
+
+# track staging files, if they exist
+!*.staging
 
 # track favicon files, if they exist
 !android-chrome-*.png
@@ -109,47 +163,43 @@ yarn.lock
 !site.webmanifest
 
 # Docker
-!Caddyfile
 !docker-compose.yml
-!uploads.ini
-!env.example
-
-# Wordpress
-!wp-config.php.example
-#!wp-content/mu-plugins/wp-migrate-db-pro-compatibility.php
-!wp-content/mu-plugins/force-core-block-css.php
-!wp-content/mu-plugins/debug-wpe-site-health.php
-!wp-content/mu-plugins/restrict-rest-users.php
-
-!wp-content/plugins/sd-hubspot
-# Ignore build folders of plugins
-wp-content/plugins/sd-hubspot/.gitignore
-wp-content/plugins/sd-hubspot/.sass-cache
-wp-content/plugins/sd-hubspot/bower_components
-wp-content/plugins/sd-hubspot/node_modules
-wp-content/plugins/sd-hubspot/*.zip
-wp-content/plugins/sd-hubspot/dist
-wp-content/plugins/sd-hubspot/dist-product
-wp-content/plugins/sd-hubspot/npm-debug.log
-wp-content/plugins/sd-hubspot/vendor/
+!docker-compose.remote.yml
+!Caddyfile
+!docker
 
 
+# Wordpress: track these mu-plugins, plugins, and themes
 
-!wp-content/themes/codigo/
-# Ignore build folders of theme
-wp-content/themes/codigo/.gitignore
-wp-content/themes/codigo/.sass-cache
-wp-content/themes/codigo/bower_components
-wp-content/themes/codigo/node_modules
-wp-content/themes/codigo/*.zip
-wp-content/themes/codigo/dist
-wp-content/themes/codigo/dist-product
-wp-content/themes/codigo/npm-debug.log
-wp-content/themes/codigo/vendor/
 
-# Ignore compiled files
-wp-content/themes/codigo/js/child-theme.*
-wp-content/themes/codigo/css/*.*
+# WPML Plugin: These files were updated to prevent fatal errors caused by incompatibilities between the WPML plugin and SAGE
+#!wp-content/plugins/wpml-string-translation/
 
-# Ignore potentially dangerous files (dependabot alerts)
-wp-content/themes/codigo/yarn.lock
+
+# Theme
+!wordpress/wp-content/themes/codigo/
+
+# Ignore dist folder of theme
+wordpress/wp-content/themes/codigo/dist
+# Ignore development Files
+wordpress/wp-content/themes/codigo/node_modules
+wordpress/wp-content/themes/codigo/vendor
+wordpress/wp-content/themes/codigo/.env
+wordpress/wp-content/themes/codigo/.budfiles
+wordpress/wp-content/themes/codigo/npm-debug.log
+wordpress/wp-content/themes/codigo/yarn-error.log
+wordpress/wp-content/themes/codigo/yarn.lock
+#wordpress/wp-content/themes/codigo/package-lock.json
+#wordpress/wp-content/themes/codigo/composer.lock
+wordpress/wp-content/themes/codigo/assets/css/style.css
+wordpress/wp-content/themes/codigo/assets/css/*.map
+#wordpress/wp-content/themes/codigo/theme.json
+
+
+# Track public
+!wordpress/wp-content/themes/codigo/public/
+# Ignore everything inside public
+#wordpress/wp-content/themes/codigo/public/*
+# But track the Vite build output
+#!wordpress/wp-content/themes/codigo/public/build/
+#!wordpress/wp-content/themes/codigo/public/build/**
