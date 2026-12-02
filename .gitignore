@@ -78,7 +78,7 @@ Thumbs.db
 
 # Ignore potentially dangerous files (dependabot alerts)
 yarn.lock
-package-lock.json
+#package-lock.json
 
 # -------------------------
 # BEGIN Whitelisted Files
@@ -112,7 +112,7 @@ package-lock.json
 !Caddyfile
 !docker-compose.yml
 !uploads.ini
-
+!env.example
 
 # Wordpress
 !wp-config.php.example
