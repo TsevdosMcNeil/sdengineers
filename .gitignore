@@ -175,7 +175,7 @@ wordpress/wp-content/themes/*
 # Plugins && mu-plugins
 !wordpress/wp-content/mu-plugins/*
 !wordpress/wp-content/plugins/sd-hubspot
-#!wordpress/wp-content/plugins/sd-christmas-game
+!wordpress/wp-content/plugins/sd-christmas-game
 
 
 # Theme

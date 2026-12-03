@@ -8,6 +8,18 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ---
 
+## [1.3.3] - 2026-12-03
+
+### Added
+- New plugin: SD Christmas Game (v1.2.0), which hosts the SD Christmas Village game and collects players' contact details.
+  - Two games out of the box: Public at /christmas-village/ and an unlisted Clients game with a live leaderboard for the hamper draw. More can be added, each with its own address, players and settings.
+  - Players' details and times are saved to the site database. The game file itself is not modified.
+  - wp-admin screens: Entries with Download CSV (Editors and Admins), Games settings and Versions (Admins), with upload, preview, publish and rollback for new game files.
+  - The games close automatically on 31 Dec 2026 at 23:59 (UK time).
+  - Optional exit button on the game, set per game.
+  - Admin previews show a "Close preview" bar.
+  - three.js is served from the site instead of cdnjs.
+
 ## [1.3.2] - 2026-12-02
 
 ### Updated
