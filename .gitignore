@@ -172,8 +172,10 @@ wordpress/wp-content/themes/*
 # Wordpress: track these mu-plugins, plugins, and themes
 
 
-# WPML Plugin: These files were updated to prevent fatal errors caused by incompatibilities between the WPML plugin and SAGE
-#!wp-content/plugins/wpml-string-translation/
+# Plugins && mu-plugins
+!wordpress/wp-content/mu-plugins/*
+!wordpress/wp-content/plugins/sd-hubspot
+#!wordpress/wp-content/plugins/sd-christmas-game
 
 
 # Theme
